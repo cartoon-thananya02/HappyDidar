@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Didar ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #78977d;
+  --dark: #45634b;
+  --light: #eaf2e9;
+  --cream: #fafbf6;
+  --white: #ffffff;
+  --text: #455849;
+  --muted: #91a394;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 22px 16px 45px;
+  background-image: radial-gradient(#dce9dc 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+button, textarea, input {
+  font: inherit;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.pixel {
+  image-rendering: pixelated;
+}
+
+.panel {
+  background: var(--white);
+  border: 2px solid #dce9dc;
+  border-radius: 20px;
+  padding: 26px 20px;
+  box-shadow: 4px 5px 0 #dce8d9;
+  margin-bottom: 18px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: appear .35s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.25;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 22px;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 9px;
+}
+
+p {
+  line-height: 1.65;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.pixel-pets {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 62px;
+  margin: 22px 0;
+  filter: drop-shadow(2px 3px 0 #e1ebdf);
+}
+
+.intro-text {
+  text-align: center;
+  font-size: 14px;
+  margin: 14px 0 23px;
+}
+
+.btn {
+  width: 100%;
+  border: 0;
+  background: var(--green);
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #55765c;
+  transition: .15s;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  background: #c6d3c6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #eef4ec;
+  color: var(--dark);
+  box-shadow: 0 4px 0 #d6e3d4;
+}
+
+.question {
+  margin: 22px 0;
+}
+
+.question label {
+  display: block;
+  font-weight: 900;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.kz {
+  display: block;
+  color: #9aaa9b;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 9px;
+}
+
+textarea {
+  width: 100%;
+  border: 1.5px solid #dce8dc;
+  background: #fbfdf9;
+  border-radius: 11px;
+  padding: 13px;
+  resize: vertical;
+  min-height: 85px;
+  outline: none;
+  color: var(--text);
+}
+
+textarea:focus {
+  border-color: var(--green);
+}
+
+.progress {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.treat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 23px 0;
+}
+
+.treat {
+  border: 1.5px solid #e0eadf;
+  background: #fbfdf9;
+  border-radius: 15px;
+  padding: 18px 8px;
+  cursor: pointer;
+  color: var(--text);
+  transition: .2s;
+}
+
+.treat:active {
+  transform: scale(.96);
+}
+
+.treat.selected {
+  border: 2px solid var(--green);
+  background: #eef5eb;
+}
+
+.treat .emoji {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 7px;
+}
+
+.treat strong {
+  font-size: 13px;
+}
+
+.treat small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.blessing {
+  background: var(--light);
+  border-radius: 14px;
+  padding: 19px;
+  text-align: center;
+  margin: 15px 0;
+  display: none;
+}
+
+.blessing.show {
+  display: block;
+  animation: appear .3s ease;
+}
+
+.blessing p {
+  font-weight: 800;
+  color: var(--dark);
+  font-size: 16px;
+}
+
+.blessing .kz {
+  margin-top: 7px;
+}
+
+.letter {
+  min-height: 150px;
+}
+
+.footer {
+  text-align: center;
+  color: #a4b3a3;
+  font-size: 11px;
+  margin-top: 23px;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.stars {
+  color: #a6bb9c;
+  text-align: center;
+  margin: 15px 0;
+  letter-spacing: 7px;
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 25px; }
+  .panel { padding: 22px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top">
+  <div class="logo">♡ HAPPY DIDAR ♡</div>
+</div>
+
+<!-- WELCOME -->
+
+<section class="screen active" id="welcome">
+<div class="panel">
+
+  <div class="pixel-pets">
+    <span>🐱</span>
+    <span>🐶</span>
+  </div>
+
+  <h1>A Little Garden<br>of Happiness ♡</h1>
+
+  <p class="subtitle">
+    Кішкентай бақыт бағы
+  </p>
+
+  <div class="stars">✦ · ✧ · ✦</div>
+
+  <p class="intro-text">
+    Hey, you! I'm happy you're here.
+    <span class="kz">Сенің келгеніңе қуаныштымын.</span>
+    <br>
+    Take a little break, tell me about your day
+    and collect some happiness.
+    <span class="kz">Кішкене демалып, күнің туралы айтып бер.</span>
+  </p>
+
+  <button class="btn" onclick="startWebsite()">
+    Let's start! ♡
+  </button>
+
+  <div class="footer">made with a little love · 16-bit world</div>
+
+</div>
+</section>
+
+
+<!-- QUESTIONS -->
+
+<section class="screen" id="questions">
+<div class="panel">
+
+  <div class="progress">✦ A LITTLE CHECK-IN ✦</div>
+
+  <h2>Let's talk about you!</h2>
+  <p class="subtitle">
+    Бүгін сен туралы сөйлесейік ♡
+  </p>
+
+  <div class="question">
+    <label>1. How was your day today?</label>
+    <span class="kz">Бүгінгі күнің қалай өтті?</span>
+    <textarea id="today" placeholder="Tell me everything..."></textarea>
+  </div>
+
+  <div class="question">
+    <label>2. What are your plans for tomorrow?</label>
+    <span class="kz">Ертең қандай жоспарларың бар?</span>
+    <textarea id="tomorrow" placeholder="Anything exciting?"></textarea>
+  </div>
+
+  <div class="question">
+    <label>3. Who do you miss the most right now?</label>
+    <span class="kz">Қазір кімді қатты сағындың?</span>
+    <textarea id="missing" placeholder="You can tell me..."></textarea>
+  </div>
+
+  <button class="btn" id="continueBtn" onclick="submitAnswers()" disabled>
+    Continue ♡
+  </button>
+
+  <p class="subtitle" style="margin-top:12px">
+    Please answer all three questions first.
+    <span class="kz">Алдымен үш сұраққа жауап бер.</span>
+  </p>
+
+  <div class="status" id="questionStatus"></div>
+
+</div>
+</section>
+
+
+<!-- TREATS -->
+
+<section class="screen" id="treats">
+<div class="panel">
+
+  <div class="pixel-pets">
+    <span>🐶</span>
+  </div>
+
+  <h2>A little treat for you!</h2>
+  <p class="subtitle">Саған кішкентай сыйлық ♡</p>
+
+  <p class="intro-text">
+    Pick a snack and get a little message from me.
+    <span class="kz">Тәтті таңда да, менің тілегімді оқы.</span>
+  </p>
+
+  <div class="treat-grid">
+
+    <button class="treat" onclick="chooseTreat('Chocolate', '🍫', 'I hope your days become as sweet as chocolate. Take care of yourself, okay?', 'Күндерің шоколадтай тәтті болсын. Өзіңе қамқор бол, жарай ма?')">
+      <span class="emoji">🍫</span>
+      <strong>Chocolate</strong>
+      <small>Шоколад</small>
+    </button>
+
+    <button class="treat" onclick="chooseTreat('Donut', '🍩', 'I hope you feel better soon! Don’t forget to eat well and smile a little more.', 'Тезірек сауығып кет! Жақсы тамақтанып, көбірек күлуді ұмытпа.')">
+      <span class="emoji">🍩</span>
+      <strong>Donut</strong>
+      <small>Тәтті күлше</small>
+    </button>
+
+    <button class="treat" onclick="chooseTreat('Strawberry Cake', '🍰', 'You deserve all the sweet and lovely things in this world.', 'Сен бұл дүниедегі барлық тәтті әрі әдемі нәрселерге лайықсың.')">
+      <span class="emoji">🍰</span>
+      <strong>Strawberry Cake</strong>
+      <small>Құлпынай торты</small>
+    </button>
+
+    <button class="treat" onclick="chooseTreat('Ice Cream', '🍦', 'Whenever life feels a little too much, remember to rest. You are doing great.', 'Өмір қиындап кетсе, демалуды ұмытпа. Сен бәрін жақсы жасап жүрсің.')">
+      <span class="emoji">🍦</span>
+      <strong>Ice Cream</strong>
+      <small>Балмұздақ</small>
+    </button>
+
+    <button class="treat" onclick="chooseTreat('Cookie', '🍪', 'Don’t forget to take care of yourself. Eat well, sleep well and be happy!', 'Өзіңе қамқор болуды ұмытпа. Жақсы тамақтан, жақсы ұйықта және бақытты бол!')">
+      <span class="emoji">🍪</span>
+      <strong>Cookie</strong>
+      <small>Печенье</small>
+    </button>
+
+    <button class="treat" onclick="chooseTreat('Lollipop', '🍭', 'Tomorrow is a new day. I hope you fill it with beautiful little moments.', 'Ертең жаңа күн. Оны әдемі сәттерге толтыр деп тілеймін.')">
+      <span class="emoji">🍭</span>
+      <strong>Lollipop</strong>
+      <small>Кәмпит</small>
+    </button>
+
+  </div>
+
+  <div class="blessing" id="blessing">
+    <div id="blessingEmoji" style="font-size:38px;margin-bottom:8px"></div>
+    <p id="blessingEnglish"></p>
+    <span class="kz" id="blessingKazakh"></span>
+    <p style="font-size:11px;margin-top:12px;color:#79917c">
+      Sending you a little hug ♡
+    </p>
+  </div>
+
+  <button class="btn" onclick="goToLetter()">
+    One more thing... ♡
+  </button>
+
+  <p class="status" id="treatStatus">
+    Choose as many treats as you like!
+  </p>
+
+</div>
+</section>
+
+
+<!-- LETTER -->
+
+<section class="screen" id="letter">
+<div class="panel">
+
+  <div class="pixel-pets">
+    <span>🐱</span>
+    <span>💌</span>
+  </div>
+
+  <h2>A little letter ♡</h2>
+
+  <p class="subtitle">
+    Саған арналған кішкентай хат
+  </p>
+
+  <p class="intro-text">
+    Is there anything you want to tell Cartoon?
+    <span class="kz">Cartoon-ға айтқың келетін нәрсе бар ма?</span>
+  </p>
+
+  <textarea
+    id="letterMessage"
+    class="letter"
+    placeholder="Dear Cartoon, ...">
+  </textarea>
+
+  <button class="btn" style="margin-top:16px" onclick="sendLetter()">
+    Send your little letter ♡
+  </button>
+
+  <p class="status" id="letterStatus"></p>
+
+</div>
+</section>
+
+
+<!-- END -->
+
+<section class="screen" id="ending">
+<div class="panel">
+
+  <div class="pixel-pets">
+    <span>🐱</span>
+    <span>🐶</span>
+  </div>
+
+  <h1>You're loved!</h1>
+
+  <p class="subtitle">
+    Сен сүйіктісің ♡
+  </p>
+
+  <div class="stars">✦ · ✧ · ✦</div>
+
+  <p class="intro-text">
+    I hope tomorrow treats you kindly.
+    Remember to eat well, get enough rest
+    and find something to smile about.
+    <span class="kz">
+      Ертеңгі күнің жақсы өтсін.
+      Жақсы тамақтанып, демалып, күлімдеуді ұмытпа.
+    </span>
+    <br><br>
+    I'll be cheering for you, always.
+    <span class="kz">Мен әрқашан саған қолдау көрсетемін.</span>
+  </p>
+
+  <h2>Miss you! ♡</h2>
+
+  <div class="footer">Happy Didar · made with love</div>
+
+</div>
+</section>
+
+</div>
+
+
+<script>
+
+// 1. ใส่ Web App URL จาก Google Apps Script
+const SCRIPT_URL = "ใส่_WEB_APP_URL_ที่ลงท้ายด้วย_exec";
+
+const sessionId =
+  "HD-" + Date.now() + "-" +
+  Math.random().toString(36).slice(2, 8);
+
+let answers = {
+  today: "",
+  tomorrow: "",
+  missing: ""
+};
+
+let selectedTreats = [];
+
+// 2. เปลี่ยนหน้าจอ
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startWebsite() {
+  showScreen("questions");
+}
+
+// 3. ตรวจสอบคำตอบทั้งสามข้อ
+const questionInputs = [
+  "today",
+  "tomorrow",
+  "missing"
+];
+
+questionInputs.forEach(id => {
+  document.getElementById(id).addEventListener("input", checkAnswers);
+});
+
+function checkAnswers() {
+  const complete = questionInputs.every(id =>
+    document.getElementById(id).value.trim().length > 0
+  );
+
+  document.getElementById("continueBtn").disabled = !complete;
+}
+
+function submitAnswers() {
+  answers.today = document.getElementById("today").value.trim();
+  answers.tomorrow = document.getElementById("tomorrow").value.trim();
+  answers.missing = document.getElementById("missing").value.trim();
+
+  if (!answers.today || !answers.tomorrow || !answers.missing) {
+    return;
+  }
+
+  document.getElementById("questionStatus").textContent =
+    "Thank you for sharing your day ♡";
+
+  saveData("answers_submitted");
+
+  setTimeout(() => {
+    showScreen("treats");
+  }, 400);
+}
+
+// 4. เลือกขนมและแสดงคำอวยพร
+function chooseTreat(name, emoji, english, kazakh) {
+
+  selectedTreats.push(name);
+
+  document.querySelectorAll(".treat").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  event.currentTarget.classList.add("selected");
+
+  document.getElementById("blessingEmoji").textContent = emoji;
+  document.getElementById("blessingEnglish").textContent = english;
+  document.getElementById("blessingKazakh").textContent = kazakh;
+
+  document.getElementById("blessing").classList.add("show");
+
+  document.getElementById("treatStatus").textContent =
+    "A little happiness has been sent ♡";
+
+  saveData("treat_selected", {
+    treat: name
+  });
+}
+
+// 5. ไปหน้าจดหมาย
+function goToLetter() {
+  showScreen("letter");
+}
+
+// 6. ส่งข้อความถึง Cartoon
+function sendLetter() {
+
+  const message =
+    document.getElementById("letterMessage").value.trim();
+
+  if (!message) {
+    document.getElementById("letterStatus").textContent =
+      "Write a little something first ♡";
+    return;
+  }
+
+  document.getElementById("letterStatus").textContent =
+    "Sending your little letter... ♡";
+
+  saveData("letter_submitted", {
+    message: message
+  });
+
+  setTimeout(() => {
+    showScreen("ending");
+  }, 500);
+}
+
+// 7. ส่งข้อมูลไปยัง Google Sheets ผ่าน doPost
+function saveData(eventType, extra = {}) {
+
+  const payload = {
+    sessionId: sessionId,
+    eventType: eventType,
+
+    today: answers.today,
+    tomorrow: answers.tomorrow,
+    missing: answers.missing,
+
+    treat: extra.treat || "",
+    message: extra.message || ""
+  };
+
+  const body = new URLSearchParams();
+  body.append("payload", JSON.stringify(payload));
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: body
+  }).catch(error => {
+    console.error("Connection error:", error);
+  });
+}
+
+</script>
+
+</body>
+</html>
